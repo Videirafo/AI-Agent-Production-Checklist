@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    # The Chromium build in Playwright 1.55 requires a supported Linux image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout source branch
@@ -23,7 +24,7 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -71,7 +72,7 @@ jobs:
           ls -lh assets/demo/safe-agent-playground.png assets/demo/safe-agent-demo.gif
 
       - name: Upload verified assets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: safe-agent-demo-assets
           path: |
