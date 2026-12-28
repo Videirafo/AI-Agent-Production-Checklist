@@ -32,7 +32,7 @@ def verify(port, process=None):
         try:
             kind, body = get(port, "/health")
             break
-        except (URLError, TimeoutError) as exc:
+        except (URLError, TimeoutError, ConnectionError) as exc:
             if time.monotonic() >= deadline:
                 raise RuntimeError("Service did not become reachable within 45 seconds") from exc
             time.sleep(1)

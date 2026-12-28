@@ -46,7 +46,7 @@ jobs:
           docker version
           docker compose version
           docker compose config --quiet
-          docker compose up --build -d
+          docker compose up --build -d --wait --wait-timeout 90
           .venv/bin/python scripts/smoke_http.py
       - name: Show Compose logs on failure
         if: failure()
