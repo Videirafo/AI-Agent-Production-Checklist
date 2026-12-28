@@ -54,6 +54,7 @@ jobs:
           docker compose version
           docker compose config --quiet
           docker compose up --build -d --wait --wait-timeout 90
+          test "$(docker compose port safe-agent-api 8000)" = "127.0.0.1:8000"
           .venv/bin/python scripts/smoke_http.py
       - name: Show Compose logs on failure
         if: failure()

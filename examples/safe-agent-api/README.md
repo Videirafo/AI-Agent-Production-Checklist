@@ -35,7 +35,12 @@ Abra:
 - health: `http://127.0.0.1:8000/health`
 - OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
 
-Mantenha o servidor aberto. Em outro terminal, a partir da pasta do exemplo, execute `python scripts/smoke_http.py` (Python 3.12+). O script testa HTTP real; pytest sozinho testa ASGI em processo. Para encerrar, use Ctrl+C e `docker compose down`. Consulte o [guia de troubleshooting](QUICKSTART.md#3-troubleshooting-and-stopping).
+O Compose publica a porta 8000 somente em `127.0.0.1`. Mantenha o servidor aberto. Para verificar o serviço, abra outro terminal na pasta do exemplo e escolha o comando correspondente.
+
+- Docker com Python instalado no host (opcional): `python3.12 scripts/smoke_http.py` no Linux/macOS ou `py -3.12 scripts/smoke_http.py` no Windows.
+- Instalação nativa: `.venv/bin/python scripts/smoke_http.py` no Linux/macOS ou `.\.venv\Scripts\python.exe scripts/smoke_http.py` no Windows.
+
+O script testa HTTP real; pytest sozinho testa ASGI em processo. Para encerrar, use Ctrl+C e `docker compose down`. Consulte o [guia de troubleshooting](QUICKSTART.md#3-troubleshooting-and-stopping).
 
 ## Playground
 
@@ -94,7 +99,7 @@ A resposta registra `allowed`, `executed`, `reason`, tenants, tool e `human_appr
 Por padrão a demo pública continua stateless. Para uma execução local, defina `SAFE_AGENT_AUDIT_JSONL_PATH` e cada decisão validada será acrescentada como um evento JSON por linha:
 
 ```bash
-SAFE_AGENT_AUDIT_JSONL_PATH=./var/audit.jsonl fastapi dev app/main.py
+SAFE_AGENT_AUDIT_JSONL_PATH=./var/audit.jsonl .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 O adapter `JsonlAuditSink` persiste somente o modelo `AuditEvent` já validado, depois que a policy determinística produziu a decisão. Ele não recebe prompts, conteúdo de conversa, segredos nem payload arbitrário da tool.
@@ -120,14 +125,14 @@ A suíte inicial prova cinco caminhos: leitura same-tenant, bloqueio cross-tenan
 Para validar:
 
 ```bash
-pytest tests/test_golden_evaluator.py -q
+.venv/bin/python -m pytest tests/test_golden_evaluator.py -q
 ```
 
 Mudanças futuras de policy, modelo, prompt ou runtime devem preservar esses casos ou alterar as expectativas explicitamente em uma PR revisável.
 
 ## VS Code / Python
 
-Python 3.12+; VS Code é opcional. Use o interpretador da venv diretamente, sem alterar a política de execução do PowerShell.
+Python 3.12+; VS Code é opcional. Se usar uma versão mais recente, ajuste `python3.12` ou `py -3.12` para a versão instalada. Use o interpretador da venv diretamente, sem alterar a política de execução do PowerShell.
 
 ```bash
 git clone https://github.com/Videirafo/AI-Agent-Production-Checklist.git

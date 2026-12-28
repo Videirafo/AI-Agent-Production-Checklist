@@ -21,7 +21,7 @@ docker compose version
 docker compose up --build
 ```
 
-Keep that terminal open. First builds may take a few minutes. Use another terminal for verification. If Docker is unavailable, use the Python option below instead.
+Compose publishes port 8000 only on the Docker host's IPv4 loopback address (127.0.0.1). Keep that terminal open. First builds may take a few minutes. Use another terminal for verification. If Docker is unavailable, use the Python option below instead.
 
 ### Python without Docker
 
@@ -60,7 +60,7 @@ In a second terminal from the example directory, run the live HTTP smoke check w
 python3.12 scripts/smoke_http.py
 ```
 
-On Windows use `py -3.12 scripts/smoke_http.py`. On a native install you may use the venv interpreter instead. The checker uses only the Python standard library and returns a nonzero exit code on failure. It checks the HTTP responses, not browser rendering. Pytest uses in-process ASGI tests; passing those tests alone does not prove a running HTTP listener or a Docker container works.
+On Windows use `py -3.12 scripts/smoke_http.py`. For native installs, run `.venv/bin/python scripts/smoke_http.py` on Linux/macOS or `.\.venv\Scripts\python.exe scripts/smoke_http.py` on Windows. The checker uses only the Python standard library and returns a nonzero exit code on failure. It checks the HTTP responses, not browser rendering. Pytest uses in-process ASGI tests; passing those tests alone does not prove a running HTTP listener or a Docker container works.
 
 ## 3. Troubleshooting and stopping
 
