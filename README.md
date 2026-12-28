@@ -76,6 +76,8 @@ Também existe um `render.yaml` na raiz para deploy via Render Blueprint.
 
 ### Docker local
 
+[English first-run guide (Docker or Python)](./examples/safe-agent-api/QUICKSTART.md) · [Python sem Docker](./examples/safe-agent-api/README.md#vs-code--python)
+
 ```bash
 git clone https://github.com/Videirafo/AI-Agent-Production-Checklist.git
 cd AI-Agent-Production-Checklist/examples/safe-agent-api
@@ -125,16 +127,7 @@ A autorização acontece **fora do modelo**. O LLM pode sugerir uma ação; ele 
 
 ## Rodar no VS Code / Python
 
-```bash
-git clone https://github.com/Videirafo/AI-Agent-Production-Checklist.git
-cd AI-Agent-Production-Checklist/examples/safe-agent-api
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-pytest
-fastapi dev app/main.py
-```
+[Passo a passo para Windows, Linux e macOS sem Docker](./examples/safe-agent-api/README.md#vs-code--python). O VS Code é opcional; Python 3.12+ é necessário.
 
 ## Ajude sem escrever código
 
