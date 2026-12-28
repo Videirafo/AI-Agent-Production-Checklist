@@ -1,6 +1,13 @@
 name: Example Safe Agent API
 
 on:
+  workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS image for native onboarding
+        type: choice
+        default: macos-latest
+        options: [macos-latest, macos-15, macos-26-intel]
   pull_request:
     paths:
       - "examples/safe-agent-api/**"
@@ -59,7 +66,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os:
+          - windows-latest
+          - ${{ inputs.macos_runner || 'macos-15' }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -73,14 +82,22 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: examples/safe-agent-api/pyproject.toml
-      - name: Create isolated environment and validate Windows quickstart
+      - name: Create Windows virtual environment
         if: runner.os == 'Windows'
         shell: pwsh
-        run: |
-          python -m venv .venv
-          .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-          .\.venv\Scripts\python.exe -m pytest -q
-          .\.venv\Scripts\python.exe scripts/smoke_http.py --start-native
+        run: python -m venv .venv
+      - name: Install Windows dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+      - name: Run Windows pytest
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -m pytest -q
+      - name: Run Windows HTTP smoke test
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe scripts/smoke_http.py --start-native
       - name: Create isolated environment and validate macOS quickstart
         if: runner.os == 'macOS'
         shell: bash
