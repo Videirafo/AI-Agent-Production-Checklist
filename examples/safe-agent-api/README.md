@@ -2,6 +2,8 @@
 
 Projeto executável do **AI Agent Production Checklist**. Demonstra autorização determinística, aprovação humana e auditoria correlacionada para tools de agentes sem depender de LLM, API key ou banco externo.
 
+**English first-run guide:** [Quickstart (Docker or Python)](QUICKSTART.md).
+
 ## Usar no navegador
 
 ### GitHub Codespaces
@@ -18,6 +20,8 @@ O `pyproject.toml` declara `app.main:app` como entrypoint do FastAPI/Vercel.
 
 ## Rodar com Docker
 
+Pré-requisitos: Git, Docker em execução e Compose v2 (`docker version` e `docker compose version`). Se Docker não estiver disponível, use [Python sem Docker](#vs-code--python). A primeira instalação precisa de internet para baixar dependências.
+
 ```bash
 git clone https://github.com/Videirafo/AI-Agent-Production-Checklist.git
 cd AI-Agent-Production-Checklist/examples/safe-agent-api
@@ -29,6 +33,9 @@ Abra:
 - Playground: `http://127.0.0.1:8000/`
 - API docs: `http://127.0.0.1:8000/docs`
 - health: `http://127.0.0.1:8000/health`
+- OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
+
+Mantenha o servidor aberto. Em outro terminal, a partir da pasta do exemplo, execute `python scripts/smoke_http.py` (Python 3.12+). O script testa HTTP real; pytest sozinho testa ASGI em processo. Para encerrar, use Ctrl+C e `docker compose down`. Consulte o [guia de troubleshooting](QUICKSTART.md#3-troubleshooting-and-stopping).
 
 ## Playground
 
@@ -120,29 +127,29 @@ Mudanças futuras de policy, modelo, prompt ou runtime devem preservar esses cas
 
 ## VS Code / Python
 
+Python 3.12+; VS Code é opcional. Use o interpretador da venv diretamente, sem alterar a política de execução do PowerShell.
+
 ```bash
 git clone https://github.com/Videirafo/AI-Agent-Production-Checklist.git
 cd AI-Agent-Production-Checklist/examples/safe-agent-api
-code .
-python -m venv .venv
 ```
 
 ### Windows PowerShell
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-pytest
-fastapi dev app/main.py
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 ### Linux/macOS
 
 ```bash
-source .venv/bin/activate
-python -m pip install -e ".[dev]"
-pytest
-fastapi dev app/main.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e ".[dev]"
+.venv/bin/python -m pytest -q
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 ## Fazer sua branch
