@@ -76,6 +76,8 @@ Também existe um `render.yaml` na raiz para deploy via Render Blueprint.
 
 ### Docker local
 
+O Compose publica a porta 8000 somente em `127.0.0.1` na máquina que executa o Docker.
+
 [English first-run guide (Docker or Python)](./examples/safe-agent-api/QUICKSTART.md) · [Python sem Docker](./examples/safe-agent-api/README.md#vs-code--python)
 
 ```bash
@@ -86,9 +88,9 @@ docker compose up --build
 
 Abra:
 
-- Playground: `http://localhost:8000/`
-- OpenAPI / Swagger: `http://localhost:8000/docs`
-- Health: `http://localhost:8000/health`
+- Playground: `http://127.0.0.1:8000/`
+- OpenAPI / Swagger: `http://127.0.0.1:8000/docs`
+- Health: `http://127.0.0.1:8000/health`
 
 ## O que você consegue testar
 
@@ -135,9 +137,9 @@ Queremos validar a experiência com pessoas que não construíram este repositó
 
 **[Executar a aplicação e reportar fricção de setup →](https://github.com/Videirafo/AI-Agent-Production-Checklist/issues/17)**
 
-Para quem prefere contribuir com código:
+**[Avaliar a primeira tela do Playground →](https://github.com/Videirafo/AI-Agent-Production-Checklist/issues/31)**
 
-**[Good first issue: JSONL audit sink →](https://github.com/Videirafo/AI-Agent-Production-Checklist/issues/16)**
+Para contribuir com código, consulte as [issues abertas](https://github.com/Videirafo/AI-Agent-Production-Checklist/issues?q=is%3Aissue+is%3Aopen) e o [guia de contribuição](CONTRIBUTING.md).
 
 ## Conteúdo técnico
 
